@@ -1,0 +1,42 @@
+---
+interface Props { emp?: number; hrs?: number; rate?: number; heading?: string }
+const { emp = 12, hrs = 2, rate = 450, heading = 'Hvad koster de spildte timer dig?' } = Astro.props;
+---
+<section class="calc" id="regn">
+ <div class="in grid">
+  <div>
+   <h2 class="rv">{heading}</h2>
+   <p class="intro rv">Skub til tallene. Det er et groft regnestykke, men det giver en fornemmelse af, hvad der står på spil.</p>
+   <form class="rv" onsubmit="return false" data-calc>
+    <div><label for="emp">Medarbejdere <output id="o-emp">{emp}</output></label><input id="emp" type="range" min="2" max="100" value={emp}></div>
+    <div><label for="hrs">Spildte timer pr. person om ugen <output id="o-hrs">{String(hrs).replace('.', ',')}</output></label><input id="hrs" type="range" min="0.5" max="6" step="0.5" value={hrs}></div>
+    <div><label for="rate">Hvad en time koster jer <output id="o-rate">{rate} kr.</output></label><input id="rate" type="range" min="250" max="900" step="25" value={rate}></div>
+   </form>
+  </div>
+  <div class="res rv" aria-live="polite">
+   <p>Det svarer til omkring</p>
+   <p class="num" id="sum">{(emp * hrs * 44 * rate).toLocaleString('da-DK')} kr.</p>
+   <p>om året, eller <strong id="hyr">{(emp * hrs * 44).toLocaleString('da-DK')}</strong> timer.</p>
+   <p class="pay">Analysen koster 4.995 kr. Den er tjent hjem, hvis den finder <strong id="be">{Math.ceil(4995 / rate)} timer</strong> om året i hele virksomheden.</p>
+   <small>Regnestykket bruger 44 arbejdsuger. Analysen finder jeres rigtige tal.</small>
+  </div>
+ </div>
+</section>
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const fmt = (n: number) => Math.round(n).toLocaleString('da-DK');
+  const calc = () => {
+    const e = +$('emp').value, h = +$('hrs').value, r = +$('rate').value;
+    $('o-emp').textContent = String(e);
+    $('o-hrs').textContent = String(h).replace('.', ',');
+    $('o-rate').textContent = fmt(r) + ' kr.';
+    const hours = e * h * 44;
+    $('sum').textContent = fmt(hours * r) + ' kr.';
+    $('hyr').textContent = fmt(hours);
+    $('be').textContent = Math.ceil(4995 / r) + ' timer';
+  };
+  if (document.querySelector('[data-calc]')) {
+    ['emp', 'hrs', 'rate'].forEach((id) => $(id).addEventListener('input', calc));
+    calc();
+  }
+</script>

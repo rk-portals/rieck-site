@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Rieck',
+  description: 'AI-analyse og AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.',
+  url: 'https://rieck.ai/',
+  telephone: '+4521960096',
+  areaServed: ['Kalundborg', 'Høng', 'Gørlev', 'Svebølle', 'Jyderup', 'Holbæk', 'Slagelse'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Kalundborg', addressCountry: 'DK' },
+  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard' },
+  priceRange: '4.995 kr.',
+};
+---
+<Base title="Rieck | AI-rådgivning i Kalundborg" description="Hvor bliver dine timer af? Lokal AI-analyse til ejerledede virksomheder i Kalundborg. Fast pris 4.995 kr. Første snak er gratis.">
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+<section class="hero">
+ <div class="in">
+  <div>
+   <p class="hi rv"><span class="av" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 36 36"><circle cx="18" cy="13" r="6.5" fill="#C6D2D4"/><path d="M5 34c1.5-8 7-11 13-11s11.5 3 13 11z" fill="#C6D2D4"/></svg></span>Hej, jeg er Mikael fra Kalundborg</p>
+   <h1 class="rv">Hvor bliver dine timer af?</h1>
+   <p class="lead rv">Jeg taler med dine folk, finder de timer, der forsvinder i papirarbejde og dobbeltarbejde, og regner dem om til kroner. Så ved du, hvad AI kan gøre for dig, før du bruger en krone på det.</p>
+   <div class="ctas rv"><a class="btn btn-t" href="/book/">Book 30 minutter gratis</a><a href="#regn">Regn på, hvad det koster dig</a></div>
+   <div class="trust rv">
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fast pris 4.995 kr.</span>
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Svar på 2-3 uger</span>
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Medlem af Rotary Kalundborg</span>
+   </div>
+  </div>
+  <div class="rv" style="position:relative">
+   <div class="pic" data-picture-slot>
+    <p class="ph">Foto af Mikael i Kalundborg</p>
+    <svg class="sky" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+     <g fill="#234A56">
+      <rect x="0" y="210" width="400" height="40"/>
+      <path d="M120 210V130h18V88l9-26 9 26v42h14V110l11-34 11 34v20h14V88l9-26 9 26v42h18v80z"/>
+      <path d="M150 140h100v70H150z"/>
+      <path d="M186 140V96l14-46 14 46v44z"/>
+      <path d="M40 210v-24h50v24zM300 210v-30h60v30z"/>
+     </g>
+     <path d="M0 226h400" stroke="#2E5B68" stroke-width="3"/>
+    </svg>
+   </div>
+   <div class="rcard" id="rc" aria-live="polite">
+    <div class="swap">
+     <p class="tag"><span>Uddrag af en rapport</span><b id="rc-b">Tømrer</b></p>
+     <h3 id="rc-h">Tilbud skrives samme dag</h3>
+     <p id="rc-p">Fotos og en talebesked fra bilen bliver til et udkast med jeres egne priser.</p>
+     <p class="num"><strong id="rc-n">3 t</strong><span id="rc-u">sparet om ugen</span></p>
+    </div>
+    <div class="dots" id="rc-d"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<nav class="tick" aria-label="Brancher jeg hjælper">
+ <div class="row"><span><a href="/ai-til/toemrer/">Tømrer</a></span><span><a href="/ai-til/murer/">Murer</a></span><span>Elektriker</span><span><a href="/ai-til/produktion/">Produktion</a></span><span><a href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span><a href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span><a href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span>Vognmand</span><span><a href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/toemrer/">Tømrer</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/murer/">Murer</a></span><span aria-hidden="true">Elektriker</span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/produktion/">Produktion</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span aria-hidden="true">Vognmand</span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span></div>
+</nav>
+
+<section class="sit dark" id="situationer">
+ <div class="in">
+  <div class="head"><h2 class="rv">Kender du det?</h2><p class="rv">Fem ting, jeg hører igen og igen fra ejerledere. Passer bare én af dem på dig, er der timer at hente.</p></div>
+  <div class="cards">
+   <article class="c rv"><h3>Tilbuddet ligger stadig i bilen</h3><div class="bn"><b>I dag</b><span>Du så opgaven tirsdag. Det er fredag, og kunden har ringet til en anden.</span><b class="nu">Med AI</b><span>Fotos og en talebesked bliver til et udkast samme dag.</span></div><p class="ft"><span>Typisk 2-4 t om ugen</span></p></article>
+   <article class="c rv"><h3>Fredag går med timesedler</h3><div class="bn"><b>I dag</b><span>Sedler, sms'er og "det skriver jeg lige senere". Nogen taster det hele ind.</span><b class="nu">Med AI</b><span>En talebesked om dagen lander på den rigtige sag.</span></div><p class="ft"><span>Typisk 1-3 t om ugen</span></p></article>
+   <article class="c rv"><h3>Det samme spørgsmål igen</h3><div class="bn"><b>I dag</b><span>Hvornår kommer I? Hvad koster det? Du svarer fra bunden hver gang.</span><b class="nu">Med AI</b><span>Faste spørgsmål får et udkast, du godkender med ét tryk.</span></div><p class="ft"><span>Typisk 2-3 t om ugen</span></p></article>
+   <article class="c rv"><h3>Regnearket kun én forstår</h3><div class="bn"><b>I dag</b><span>Tal samles i hånden fra tre systemer. Er hun syg, er der ingen rapport.</span><b class="nu">Med AI</b><span>Rapporten samler sig selv og ligger klar mandag kl. 7.</span></div><p class="ft"><span>Typisk 3-6 t om måneden</span></p></article>
+   <article class="c rv"><h3>Mødenoter om aftenen</h3><div class="bn"><b>I dag</b><span>Kundemøder bliver til en halv time ved køkkenbordet med at skrive noter rent.</span><b class="nu">Med AI</b><span>Referat og opgaveliste er klar, før du er tilbage ved bilen.</span></div><p class="ft"><span>Typisk 1-2 t om ugen</span></p></article>
+   <article class="c rv"><h3>Du ved, AI kan noget. Men hvad?</h3><div class="bn"><b>I dag</b><span>Alle taler om ChatGPT. Ingen har vist dig, hvad det betyder for din forretning.</span><b class="nu">Efter</b><span>Du har en liste over, hvad der kan betale sig, og hvad der ikke kan.</span></div><p class="ft"><span>Det koster ikke noget at spørge</span></p></article>
+   <div class="c wide rv"><div><h3>Tænkte eksempler, ikke kundecases</h3><p>De viser, hvor timerne typisk gemmer sig. Analysen finder jeres.</p></div><a class="btn btn-f" href="/book/">Find jeres timer</a></div>
+  </div>
+ </div>
+</section>
+
+<Calculator />
+
+<section class="steps dark" id="forloeb">
+ <div class="in">
+  <h2 class="rv">Sådan foregår det</h2>
+  <ol>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 7.5 1.3z" fill="#B5452B"/></svg><h3>Vi tager en snak</h3><p>Du fortæller, hvor det driller. Vi finder ud af, om en analyse giver mening. Gratis og uforpligtende.</p><p class="when">30 minutter</p></li>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 19 11z" fill="#B5452B"/></svg><h3>Jeg taler med dine folk</h3><p>4-6 medarbejdere, én ad gangen og uden chefen i rummet. De skal ikke forberede noget.</p><p class="when">1-2 dage hos jer</p></li>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 11 41z" fill="#B5452B"/></svg><h3>Du får regnestykket</h3><p>Hver mulighed med timer, kroner og første skridt. Vi gennemgår det sammen, og du bestemmer.</p><p class="when">Rapport inden for 2-3 uger</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="about" id="mikael">
+ <div class="in grid">
+  <div class="rv">
+   <div class="pic" data-picture-slot><p class="ph">Foto af Mikael ved havnen eller på gården</p>
+    <svg class="sky" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#234A56"><path d="M0 200h400v50H0z"/><path d="M60 200l20-30h90l20 30zM250 200v-40h12v-30l6-8 6 8v30h40v40z"/></g><path d="M0 214c40-6 80 6 120 0s80-6 120 0 80 6 160 0" stroke="#2E5B68" stroke-width="3" fill="none"/></svg>
+   </div>
+   <p class="cap">Det er mig. Jeg bor på en gård uden for Kalundborg.</p>
+  </div>
+  <div class="txt">
+   <h2 class="rv">Lokal, med begge ben på jorden</h2>
+   <p class="rv">Jeg hedder Mikael Rieck og har drevet online marketing siden 2003. Jeg er ejerleder af flere virksomheder, og før det var jeg i revision og hos en kapitalfond. Derfor spørger jeg altid først: hvad koster det, og hvad sparer det?</p>
+   <p class="rv">Jeg bygger AI-løsninger til mine egne virksomheder hver dag. Jeg er ikke udvikler, og jeg anbefaler kun det, jeg selv har set virke. Du kan møde mig til en kop kaffe, ikke kun på en skærm.</p>
+   <div class="facts rv"><div><b>2003</b><span>I online marketing siden</span></div><div><b>Ejerleder</b><span>Af flere virksomheder</span></div><div><b>Rotary</b><span>Medlem i Kalundborg</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="price dark" id="pris">
+ <div class="in grid">
+  <div><h2 class="rv">Én fast pris</h2><p class="rv lead2">Analysen skal betales. Ikke for at tjene på dig, men fordi en gratis rapport ender i skuffen.</p></div>
+  <div class="rv">
+   <div class="main">
+    <div><h3>AI-analyse af din virksomhed</h3><ul><li>4-6 interviews med dine folk</li><li>Rapport med timer, kroner og første skridt</li><li>En times gennemgang sammen</li></ul></div>
+    <p class="p">4.995 kr.<small>ex moms</small></p>
+    <a class="btn btn-t" href="/book/">Book snakken først</a>
+   </div>
+   <div class="side"><div><b>Gratis</b>Den første snak</div><div><b>995 kr./t</b>Hjælp til at gøre det bagefter</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="in grid">
+  <div><h2 class="rv">Det spørger folk om</h2><p class="rv" style="margin-top:16px">Er dit spørgsmål her ikke, så ring på <a href="tel:+4521960096">21 96 00 96</a>.</p></div>
+  <div class="rv">
+   <details open><summary>Mine folk er ikke til computere. Går det så?</summary><p>Ja. Interviewene handler om deres arbejdsdag, ikke om AI. De fortæller, hvad de laver, og hvad der driller. Resten er mit arbejde.</p></details>
+   <details><summary>Hvad hvis der ikke er noget at hente?</summary><p>Så står det i rapporten. Nogle gange er svaret en bedre arbejdsgang og ikke et nyt værktøj. Du betaler for et ærligt regnestykke.</p></details>
+   <details><summary>Bliver jeg bundet til dig bagefter?</summary><p>Nej. Rapporten er skrevet, så I selv kan gå i gang. Vil I have hjælp, koster det 995 kr. i timen.</p></details>
+   <details><summary>Hvad med vores data og kunder?</summary><p>Interviewene handler om arbejdsgange, ikke om jeres kunder. Vi aftaler på forhånd, hvad der ikke skal tales om.</p></details>
+   <details><summary>Hvor lang tid tager det?</summary><p>2-3 uger fra start til rapport. Interviewene fylder en til to dage hos jer.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="book">
+ <div class="in">
+  <div class="box rv">
+   <div><h2>Lad os finde dine timer</h2><p>30 minutter, gratis og uforpligtende. Hos dig, i telefonen eller over en kop kaffe i Kalundborg.</p></div>
+   <div class="act"><a class="btn btn-f" href="/book/">Book en snak</a><a class="btn btn-ob" href="tel:+4521960096">Ring 21 96 00 96</a></div>
+  </div>
+ </div>
+</section>
+</Base>
+
+<script>
+const ex=[
+ ['Tømrer','Tilbud skrives samme dag','Fotos og en talebesked fra bilen bliver til et udkast med jeres egne priser.','3 t','sparet om ugen'],
+ ['Restaurant','Vagtplan på en halv time','Vagtplan og varebestilling laves ud fra sidste års tal og bookingerne.','2,5 t','sparet om ugen'],
+ ['Produktion','Rapporten samler sig selv','Tal fra tre systemer samles automatisk og ligger klar mandag morgen.','6 t','sparet om måneden'],
+ ['Revisor','Referat før du er hjemme','Kundemødet bliver til referat og opgaveliste, mens du kører.','2 t','sparet om ugen']
+];
+const $=(id:string)=>document.getElementById(id)!;
+const rc=$('rc'),dots=$('rc-d');let i=0,timer:number|undefined;
+ex.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Vis eksempel: '+x[0]);b.addEventListener('click',()=>{show(n);restart()});dots.appendChild(b)});
+const paint=()=>{const x=ex[i];$('rc-b').textContent=x[0];$('rc-h').textContent=x[1];$('rc-p').textContent=x[2];$('rc-n').textContent=x[3];$('rc-u').textContent=x[4];[...dots.children].forEach((d,n)=>d.setAttribute('aria-current',String(n===i)))};
+const show=(n:number)=>{rc.classList.add('out');setTimeout(()=>{i=n;paint();rc.classList.remove('out')},300)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const restart=()=>{clearInterval(timer);if(!reduce)timer=window.setInterval(()=>show((i+1)%ex.length),4500)};
+paint();restart();
+</script>
