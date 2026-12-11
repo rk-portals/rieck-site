@@ -7,6 +7,14 @@ export function getStaticPaths() {
   return brancher.map((b) => ({ params: { slug: b.slug }, props: { b } }));
 }
 const { b } = Astro.props as { b: Branche };
+const alt: Record<string, string> = {
+  toemrer: 'Tømrer taler i telefonen ved sin varebil på en byggeplads',
+  murer: 'Murer lægger gule mursten på et stillads',
+  produktion: 'Medarbejder tjekker en arbejdsseddel ved en CNC-maskine',
+  'butik-og-webshop': 'Butiksejer pakker en webordre bag disken',
+  'revisor-og-raadgiver': 'Revisor tager noter under et møde med en kunde',
+  'restaurant-og-cafe': 'Restaurantejer planlægger næste uge i baren efter frokost',
+};
 const andre = brancher.filter((x) => x.slug !== b.slug);
 const ld = {
   '@context': 'https://schema.org',
@@ -31,12 +39,14 @@ const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true
     <span set:html={check + 'Svar på 2-3 uger'} />
    </div>
   </div>
-  <aside class="rv" aria-label="Kort fortalt">
-   <p>Analysen er tjent hjem, hvis den finder</p>
-   <b>12 timer</b>
-   <p>om året i hele firmaet, ved 450 kr. i timen.</p>
-   <small>Fast pris 4.995 kr. ex moms. Ingen binding bagefter.</small>
-  </aside>
+  <figure class="bpic rv">
+   <img src={`/img/brancher/${b.slug}.webp`} alt={alt[b.slug] ?? ''} width="600" height="800" fetchpriority="high">
+   <aside aria-label="Kort fortalt">
+    <p>Analysen er tjent hjem, hvis den finder</p>
+    <b>12 timer</b>
+    <p>om året i hele firmaet, ved 450 kr. i timen.</p>
+   </aside>
+  </figure>
  </div>
 </section>
 

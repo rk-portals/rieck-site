@@ -186,9 +186,6 @@ header nav .btn:hover{color:var(--b)!important}
 .bhero h1{font-weight:800;font-size:clamp(38px,4.6vw,66px);line-height:1.03;color:var(--f);margin:22px 0}
 .bhero .lead{font-size:20px;max-width:600px}
 .bhero .ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px}
-.bhero aside{background:var(--f);color:var(--k);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:10px}
-.bhero aside b{font:800 clamp(40px,4vw,56px)/1 var(--disp);color:var(--tl)}
-.bhero aside small{color:var(--sk);font-size:14px}
 .crumb{font-size:15px;font-weight:500}
 .bcards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bcards .c.wide{grid-column:span 2}
@@ -242,3 +239,10 @@ header nav .btn:hover{color:var(--b)!important}
 .dark .c .btn-f,.c.wide .btn-f{color:var(--k)}
 .price .main .btn-t{background:var(--t);color:#fff}.price .main .btn-t:hover{background:#9E3A22;color:#fff}
 .price .lead2{margin-top:16px;font-size:18px;color:var(--sk)}
+.bhero .in{align-items:center}
+.bpic{position:relative;margin:0}
+.bpic img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);background:var(--f)}
+.bpic aside{position:absolute;left:-48px;bottom:32px;width:min(300px,80%);background:var(--f);color:var(--k);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.bpic aside b{font:800 44px/1 var(--disp);color:var(--tl)}
+.bpic aside p{font-size:15px;line-height:1.45}
+@media(max-width:960px){.bpic{max-width:520px}.bpic aside{left:16px;bottom:16px}}
