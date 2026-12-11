@@ -66,7 +66,7 @@ const h = (id: string) => (isHome ? `#${id}` : `/#${id}`);
  <div class="in">
   <div class="grid">
    <div><span class="big"><Logo height={40} tone="dark" /></span><span>AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.</span><a href="tel:+4521960096">21 96 00 96</a></div>
-   <div><b>Brancher</b>{brancher.map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}</div>
+   <div><b>Brancher</b>{brancher.map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}<a href="/ai-til/">Alle brancher</a></div>
    <div><b>Område</b><span>Kalundborg</span><span>Høng og Gørlev</span><span>Svebølle og Jyderup</span><span>Holbæk og Slagelse</span></div>
    <div><b>Siden</b><a href={h('pris')}>Pris</a><a href="/book/">Book en snak</a><a href="/privatliv/">Privatliv og cookies</a></div>
   </div>

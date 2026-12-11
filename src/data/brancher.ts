@@ -18,6 +18,9 @@ export interface Branche {
   faq: { q: string; a: string }[];
   metaTitle: string;
   metaDesc: string;
+  hook: string; // én genkendelig smerte i du-form, bruges på branchekort
+  gruppe: 'haandvaerk' | 'produktion' | 'handel' | 'raadgivning' | 'restauration';
+  soeg?: string; // ekstra søgeord, fx 'snedker byggefirma'
 }
 
 export const brancher: Branche[] = [
@@ -39,6 +42,9 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til tømrere i Kalundborg | Rieck',
     metaDesc: 'Kan du som tømrer bruge AI? Tilbud samme dag, timesedler uden fredagsbøvl. Lokal AI-analyse i Kalundborg til fast pris.',
+    hook: "Skriver du stadig tilbud om aftenen?",
+    gruppe: 'haandvaerk',
+    soeg: 'snedker byggefirma entreprenør håndværker',
   },
   {
     slug: 'murer',
@@ -58,6 +64,9 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til murere i Kalundborg | Rieck',
     metaDesc: 'Kan du som murer bruge AI? Hurtigere tilbud, styr på ekstraarbejde og dokumentation. Lokal AI-analyse i Kalundborg.',
+    hook: "Glemmer du at fakturere ekstraarbejdet?",
+    gruppe: 'haandvaerk',
+    soeg: 'murermester flisemurer håndværker byggefirma',
   },
   {
     slug: 'produktion',
@@ -77,6 +86,9 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til produktionsvirksomheder i Kalundborg | Rieck',
     metaDesc: 'Kan din produktion bruge AI? Automatiske rapporter, ordrer uden indtastning, viden der ikke går tabt. Lokal AI-analyse.',
+    hook: "Er der kun én, der forstår regnearket?",
+    gruppe: 'produktion',
+    soeg: 'fabrik industri smed metal værksted lager',
   },
   {
     slug: 'butik-og-webshop',
@@ -96,6 +108,9 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til butikker og webshops i Kalundborg | Rieck',
     metaDesc: 'Kan din butik bruge AI? Produkttekster, kundeservice og indkøb med færre timer. Lokal AI-analyse i Kalundborg.',
+    hook: "Går dagen med \"hvor er min pakke?\"",
+    gruppe: 'handel',
+    soeg: 'detail webshop e-handel forretning shop',
   },
   {
     slug: 'revisor-og-raadgiver',
@@ -115,6 +130,9 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til revisorer og rådgivere i Kalundborg | Rieck',
     metaDesc: 'Kan du som rådgiver bruge AI? Referater, bilag og notater på en brøkdel af tiden. Lokal AI-analyse i Kalundborg.',
+    hook: "Skriver du mødenoter ved køkkenbordet?",
+    gruppe: 'raadgivning',
+    soeg: 'advokat konsulent bogholder rådgivning bogføring',
   },
   {
     slug: 'restaurant-og-cafe',
@@ -134,5 +152,8 @@ export const brancher: Branche[] = [
     ],
     metaTitle: 'AI til restauranter og caféer i Kalundborg | Rieck',
     metaDesc: 'Kan din restaurant bruge AI? Vagtplan, varebestilling og anmeldelser på kortere tid. Lokal AI-analyse i Kalundborg.',
+    hook: "Tager vagtplanen en hel aften?",
+    gruppe: 'restauration',
+    soeg: 'café cafe kro hotel bager kantine bistro',
   },
 ];

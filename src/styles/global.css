@@ -246,3 +246,31 @@ header nav .btn:hover{color:var(--b)!important}
 .bpic aside b{font:800 44px/1 var(--disp);color:var(--tl)}
 .bpic aside p{font-size:15px;line-height:1.45}
 @media(max-width:960px){.bpic{max-width:520px}.bpic aside{left:16px;bottom:16px}}
+
+/* find din branche */
+.find{padding-block:110px}
+.find-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:44px}
+.find-head p{font-size:19px;margin-top:14px;max-width:520px}
+.find-search{position:relative}
+.find-search label{display:block;font-weight:600;color:var(--f);margin-bottom:8px}
+.find-search input{width:100%;font:inherit;font-size:18px;color:var(--b);background:var(--k);border:2px solid var(--f);border-radius:999px;padding:0 22px;min-height:58px}
+.find-search input:focus{outline:3px solid var(--tl);outline-offset:2px}
+.find-res{list-style:none;margin:10px 0 0;padding:8px;position:absolute;left:0;right:0;z-index:5;background:var(--f);border-radius:var(--r);display:flex;flex-direction:column;gap:2px;box-shadow:0 18px 40px rgba(10,24,30,.28)}
+.find-res[hidden],.find-res li[hidden]{display:none}
+.find-res a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;color:var(--k);font-weight:700;font-family:var(--disp);font-size:19px}
+.find-res a span{font:400 15px "Inter Variable",Inter,sans-serif;color:var(--sk)}
+.find-res a:hover,.find-res a:focus{background:var(--f2);color:var(--k)}
+.find-none{padding:12px 16px;color:var(--k);font-size:16px}.find-none a{color:var(--k)}
+.find-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fc{display:flex;flex-direction:column;height:100%;background:var(--f);color:var(--k);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.fc:hover{transform:translateY(-4px);color:var(--k)}
+.fc img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fc:hover img{transform:scale(1.03)}
+.fc-body{display:flex;flex-direction:column;gap:8px;padding:22px 24px 24px;flex:1}
+.fc-who{font-weight:600;font-size:15px;color:var(--sk)}
+.fc-hook{font:700 23px/1.2 var(--disp);letter-spacing:-.01em}
+.fc-go{margin-top:auto;padding-top:10px;color:var(--tl);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fc:hover .fc-go{color:#EB8C6E}
+.find-all{margin-top:28px;font-weight:600}
+@media(max-width:960px){.find-head{grid-template-columns:1fr;gap:28px}.find-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.find{padding-block:72px}.find-cards{grid-template-columns:1fr}}

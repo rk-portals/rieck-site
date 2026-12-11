@@ -1,0 +1,75 @@
+---
+// "Find din branche": kort med billede + smerte-linje, og et søgefelt der skalerer til mange brancher.
+import { brancher, type Branche } from '../data/brancher';
+
+interface Props {
+  current?: Branche;   // brancheside: vis de mest beslægtede, ikke den aktuelle
+  all?: boolean;       // oversigtsside: vis alle kort
+  heading?: string;
+  intro?: string;
+}
+const { current, all = false } = Astro.props;
+const heading = Astro.props.heading ?? (current ? `Er du ikke ${current.navn.toLowerCase()}?` : 'Find din branche');
+const intro = Astro.props.intro ?? 'Vælg den, der ligner din hverdag mest. Så ser du, hvor timerne typisk forsvinder hos jer.';
+
+const andre = brancher.filter((b) => b.slug !== current?.slug);
+const kort = all
+  ? brancher
+  : [...andre.filter((b) => b.gruppe === current?.gruppe), ...andre.filter((b) => b.gruppe !== current?.gruppe)].slice(0, 3);
+const norm = (t: string) => t.toLowerCase();
+---
+<section class="find" id="brancher">
+ <div class="in">
+  <div class="find-head">
+   <div>
+    <h2 class="rv">{heading}</h2>
+    <p class="rv">{intro}</p>
+   </div>
+   <form class="find-search rv" role="search" onsubmit="return false">
+    <label for="find-q">Søg efter din branche</label>
+    <input id="find-q" type="search" placeholder="Fx elektriker, bager, smed" autocomplete="off" data-find>
+    <ul class="find-res" data-find-res hidden>
+     {brancher.map((b) => (
+      <li data-terms={norm(`${b.navn} ${b.soeg ?? ''}`)}><a href={`/ai-til/${b.slug}/`}>{b.navn}<span>{b.hook}</span></a></li>
+     ))}
+     <li class="find-none" data-find-none hidden>Ikke på listen endnu? Analysen virker i alle brancher. <a href="/book/">Book en snak</a>, så finder vi dine timer.</li>
+    </ul>
+   </form>
+  </div>
+
+  <ul class={`find-cards ${all ? 'all' : ''}`}>
+   {kort.map((b) => (
+    <li class="rv">
+     <a class="fc" href={`/ai-til/${b.slug}/`}>
+      <img src={`/img/brancher/${b.slug}.webp`} alt="" width="600" height="800" loading="lazy">
+      <span class="fc-body">
+       <span class="fc-who">{b.navn}</span>
+       <span class="fc-hook">{b.hook}</span>
+       <span class="fc-go">Se hvor timerne gemmer sig</span>
+      </span>
+     </a>
+    </li>
+   ))}
+  </ul>
+  {!all && <p class="find-all rv"><a href="/ai-til/">Se alle brancher</a></p>}
+ </div>
+</section>
+<script>
+  const q = document.querySelector<HTMLInputElement>('[data-find]');
+  const res = document.querySelector<HTMLElement>('[data-find-res]');
+  const none = document.querySelector<HTMLElement>('[data-find-none]');
+  if (q && res && none) {
+    const items = [...res.querySelectorAll<HTMLElement>('li[data-terms]')];
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      res.hidden = v.length === 0;
+      let hits = 0;
+      items.forEach((li) => {
+        const ok = (li.dataset.terms ?? '').includes(v);
+        li.hidden = !ok;
+        if (ok) hits++;
+      });
+      none.hidden = hits > 0;
+    });
+  }
+</script>
