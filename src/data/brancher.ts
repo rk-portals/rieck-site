@@ -19,7 +19,7 @@ export interface Branche {
   metaTitle: string;
   metaDesc: string;
   hook: string; // én genkendelig smerte i du-form, bruges på branchekort
-  gruppe: 'haandvaerk' | 'produktion' | 'handel' | 'raadgivning' | 'restauration';
+  gruppe: 'haandvaerk' | 'produktion' | 'handel' | 'raadgivning' | 'restauration' | 'transport';
   soeg?: string; // ekstra søgeord, fx 'snedker byggefirma'
 }
 
@@ -156,4 +156,71 @@ export const brancher: Branche[] = [
     gruppe: 'restauration',
     soeg: 'café cafe kro hotel bager kantine bistro',
   },
+  {
+    slug: 'el-og-vvs',
+    navn: 'El og VVS',
+    h1: 'Kan du som installatør bruge AI?',
+    lead: 'Dine folk er ude hos kunderne hele dagen. Så ender servicerapporter, materialeforbrug og tilbud på kontoret eller hos dig om aftenen. Det er de timer, AI kan tage.',
+    smerte: 'Sådan ser det typisk ud hos en el- eller VVS-installatør med 5-30 montører.',
+    eksempler: [
+      { titel: 'Servicerapporten skrives bagefter', idag: 'Montøren husker ikke, hvad der blev skiftet. Kontoret ringer og spørger.', medAI: 'Et par fotos og en talebesked bliver til en færdig servicerapport, før han kører videre.', tid: 'Typisk 2-4 t om ugen' },
+      { titel: 'Materialer bliver ikke faktureret', idag: 'Fittings og kabler fra bilen kommer aldrig med på regningen.', medAI: 'Forbruget registreres på sagen, når montøren nævner det, og ryger med på fakturaen.', tid: 'Penge, du ellers mister' },
+      { titel: 'Tilbud på badeværelser og tavler', idag: 'Hvert tilbud regnes fra bunden, selvom du har lavet hundrede magen til.', medAI: 'Tidligere sager bruges som skabelon, så du kun retter det, der er anderledes.', tid: 'Typisk 2-3 t om ugen' },
+      { titel: 'Telefonen ringer, mens du arbejder', idag: 'Kunder vil have en tid, og du kan ikke tage den med hænderne i et skab.', medAI: 'Henvendelser samles og sorteres, og du får et udkast til svar, du kan sende i frokostpausen.', tid: 'Typisk 1-2 t om ugen' },
+    ],
+    faq: [
+      { q: 'Kan det bruges sammen med vores sagssystem?', a: 'Det finder vi ud af i analysen. Mange af de systemer, installatører bruger, kan arbejde sammen med AI, så I ikke skal skifte.' },
+      { q: 'Skal montørerne sidde ved en computer?', a: 'Nej. Det meste virker fra telefonen med fotos og talebeskeder, som de bruger i forvejen.' },
+    ],
+    metaTitle: 'AI til el og VVS i Kalundborg | Rieck',
+    metaDesc: 'Kan du som el- eller VVS-installatør bruge AI? Servicerapporter, materialer og tilbud på kortere tid. Lokal AI-analyse i Kalundborg.',
+    hook: "Skrives servicerapporterne først om aftenen?",
+    gruppe: 'haandvaerk',
+    soeg: 'elektriker el-installatør vvs blikkenslager vvs-installatør smed varme ventilation installatør',
+  },
+  {
+    slug: 'autovaerksted',
+    navn: 'Autoværksted',
+    h1: 'Kan dit autoværksted bruge AI?',
+    lead: 'Mekanikerne skal skrue, ikke sidde ved skranken. Men tidsbestilling, overslag og "er bilen klar?" æder dagen. Det er de timer, AI kan give dig tilbage.',
+    smerte: 'Sådan ser det typisk ud på et værksted med 5-20 ansatte.',
+    eksempler: [
+      { titel: 'Er bilen klar?', idag: 'Kunderne ringer tre gange om dagen, og nogen må gå ud og spørge mekanikeren.', medAI: 'Kunden får en sms, når bilen er klar eller der er nyt, uden at nogen skal ringe.', tid: 'Typisk 3-5 t om ugen' },
+      { titel: 'Overslag tager tid', idag: 'Dele og timer slås op hver gang, og kunden venter på et svar.', medAI: 'Et udkast til overslag laves ud fra tidligere reparationer og jeres priser.', tid: 'Typisk 2-3 t om ugen' },
+      { titel: 'Ekstra fejl skal godkendes', idag: 'Mekanikeren finder noget mere, og så går der en halv dag med at få fat i kunden.', medAI: 'Fotos og en kort forklaring sendes til kunden, som godkender med ét tryk.', tid: 'Kortere ventetid på liften' },
+      { titel: 'Tidsbogen er fyldt med huller', idag: 'Aflysninger opdages for sent, og liften står tom.', medAI: 'Kunder bliver mindet om deres tid, og ledige tider tilbydes dem på venteliste.', tid: 'Flere timer, der kan faktureres' },
+    ],
+    faq: [
+      { q: 'Kan det kobles på vores værkstedssystem?', a: 'Det ser vi på i analysen. Du får besked om, hvad der kan lade sig gøre, før du bruger penge på det.' },
+      { q: 'Vil kunderne ikke hellere tale med et menneske?', a: 'Til de svære ting, ja. Men "er bilen klar?" vil de fleste hellere have svar på med det samme i en sms.' },
+    ],
+    metaTitle: 'AI til autoværksteder i Kalundborg | Rieck',
+    metaDesc: 'Kan dit autoværksted bruge AI? Færre opkald, hurtigere overslag og en fyldt tidsbog. Lokal AI-analyse i Kalundborg.',
+    hook: "Ringer kunderne hele dagen: er bilen klar?",
+    gruppe: 'transport',
+    soeg: 'bilværksted mekaniker værksted auto bilforhandler dækcenter pladeslager lakering',
+  },
+  {
+    slug: 'vognmand-og-transport',
+    navn: 'Vognmand og transport',
+    h1: 'Kan du som vognmand bruge AI?',
+    lead: 'Bilerne kører, men papirerne halter. Fragtbreve, kørsel, ordrer og "hvornår kommer I?" fylder på kontoret. Det er de timer, AI kan tage over.',
+    smerte: 'Sådan ser det typisk ud hos en vognmand med 5-40 chauffører.',
+    eksempler: [
+      { titel: 'Ordrer kommer alle vegne fra', idag: 'Mail, sms og telefon. Nogen skriver det hele ind i planlægningen i hånden.', medAI: 'Ordrer læses automatisk og lægges klar til planlægning med afvigelser markeret.', tid: 'Typisk 3-5 t om ugen' },
+      { titel: 'Fragtbreve og kvitteringer', idag: 'Papirer ligger i førerhuset i ugevis, før de bliver tastet ind og faktureret.', medAI: 'Chaufføren tager et foto, og oplysningerne lander på den rigtige tur.', tid: 'Hurtigere fakturering' },
+      { titel: 'Hvornår kommer bilen?', idag: 'Kunderne ringer, og disponenten ringer videre til chaufføren.', medAI: 'Kunden får et forventet tidspunkt automatisk, uden at nogen skal ringe rundt.', tid: 'Typisk 2-4 t om ugen' },
+      { titel: 'Afregning af kørsel', idag: 'Ture, ventetid og tillæg samles fra flere steder, før regningen kan sendes.', medAI: 'Tillæg og ventetid samles på turen, så fakturaen er klar, når bilen er hjemme.', tid: 'Typisk 2-3 t om ugen' },
+    ],
+    faq: [
+      { q: 'Vi har allerede et flådestyringssystem. Er der mere at hente?', a: 'Ofte ja. De fleste systemer kan levere data, men timerne forsvinder i alt det rundt om: mails, papirer og opkald.' },
+      { q: 'Skal chaufførerne lære noget nyt?', a: 'Så lidt som muligt. Et foto eller en talebesked er som regel nok.' },
+    ],
+    metaTitle: 'AI til vognmænd og transport i Kalundborg | Rieck',
+    metaDesc: 'Kan du som vognmand bruge AI? Ordrer, fragtbreve og afregning på kortere tid. Lokal AI-analyse i Kalundborg.',
+    hook: "Ligger fragtbrevene i førerhuset i ugevis?",
+    gruppe: 'transport',
+    soeg: 'vognmand transport fragt logistik chauffør lastbil kran entreprenørmaskiner havn spedition',
+  },
 ];
+

@@ -9,8 +9,8 @@ interface Props {
   intro?: string;
 }
 const { current, all = false } = Astro.props;
-const heading = Astro.props.heading ?? (current ? `Er du ikke ${current.navn.toLowerCase()}?` : 'Find din branche');
-const intro = Astro.props.intro ?? 'Vælg den, der ligner din hverdag mest. Så ser du, hvor timerne typisk forsvinder hos jer.';
+const heading = Astro.props.heading ?? (current ? 'Passer det ikke helt på dig?' : 'Find din branche');
+const intro = Astro.props.intro ?? 'Find den branche, der ligner din hverdag mest. Så ser du, hvor timerne typisk forsvinder hos jer.';
 
 const andre = brancher.filter((b) => b.slug !== current?.slug);
 const kort = all
