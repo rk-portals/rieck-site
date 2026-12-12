@@ -277,3 +277,4 @@ header nav .btn:hover{color:var(--b)!important}
 /* Storytelling: åbningsscener */
 .bscene{margin:22px 0 0;max-width:560px;padding-left:16px;border-left:4px solid var(--f);font-size:18px;line-height:1.5;font-weight:500;color:var(--b,#141A1C)}
 .scene-p{font-size:19px;line-height:1.55;font-weight:500;padding-left:16px;border-left:4px solid currentColor}
+.price .p small.pb{color:var(--f);font-weight:600;line-height:1.35;margin-top:10px}

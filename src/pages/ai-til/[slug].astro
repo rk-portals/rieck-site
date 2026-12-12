@@ -47,8 +47,8 @@ const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true
    <img src={`/img/brancher/${b.slug}.webp`} alt={alt[b.slug] ?? ''} width="600" height="800" fetchpriority="high">
    <aside aria-label="Kort fortalt">
     <p>Analysen er tjent hjem, hvis den finder</p>
-    <b>12 timer</b>
-    <p>om året i hele firmaet, ved 450 kr. i timen.</p>
+    <b>15 minutter</b>
+    <p>om ugen. I hele firmaet, ikke pr. person. Ved 450 kr. i timen.</p>
    </aside>
   </figure>
  </div>
@@ -84,7 +84,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true
   <div><h2 class="rv">Det spørger folk om</h2><p class="rv" style="margin-top:16px">Ring gerne på <a href="tel:+4521960096">21 96 00 96</a>, hvis dit spørgsmål ikke er her.</p></div>
   <div class="rv">
    {b.faq.map((f, n) => <details open={n === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-   <details><summary>Hvad koster det?</summary><p>Analysen koster 4.995 kr. ex moms. Den første snak er gratis. Vil I have hjælp til at gøre det bagefter, koster det 995 kr. i timen.</p></details>
+   <details><summary>Hvad koster det?</summary><p>Analysen koster 4.995 kr. ex moms. Den er tjent hjem, hvis den finder 15 minutter om ugen i hele firmaet. Den første snak er gratis. Vil I have hjælp til at gøre det bagefter, koster det 995 kr. i timen.</p></details>
   </div>
  </div>
 </section>
