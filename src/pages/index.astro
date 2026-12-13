@@ -10,9 +10,24 @@ const ld = {
   url: 'https://rieck.ai/',
   telephone: '+4521960096',
   areaServed: ['Kalundborg', 'Høng', 'Gørlev', 'Svebølle', 'Jyderup', 'Holbæk', 'Slagelse'],
-  address: { '@type': 'PostalAddress', addressLocality: 'Kalundborg', addressCountry: 'DK' },
-  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard' },
-  priceRange: '4.995 kr.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Kalundborg', postalCode: '4400', addressRegion: 'Region Sjælland', addressCountry: 'DK' },
+  legalName: 'RK Portals I/S',
+  vatID: 'DK28823282',
+  logo: 'https://rieck.ai/apple-touch-icon.png',
+  image: 'https://rieck.ai/og.png',
+  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard', jobTitle: 'AI-rådgiver', memberOf: { '@type': 'Organization', name: 'Rotary Kalundborg' } },
+  knowsAbout: ['AI-rådgivning', 'AI-analyse', 'Automatisering', 'Kunstig intelligens i små og mellemstore virksomheder'],
+  priceRange: '995-4.995 kr.',
+  currenciesAccepted: 'DKK',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Ydelser',
+    itemListElement: [
+      { '@type': 'Offer', name: 'Gratis snak på 30 minutter', price: '0', priceCurrency: 'DKK', url: 'https://rieck.ai/book/' },
+      { '@type': 'Offer', name: 'AI-analyse af din virksomhed', description: 'Interviews med 4-6 medarbejdere og en rapport med regnestykke inden for 2-3 uger.', priceSpecification: { '@type': 'PriceSpecification', price: '4995', priceCurrency: 'DKK', valueAddedTaxIncluded: false }, url: 'https://rieck.ai/#pris' },
+      { '@type': 'Offer', name: 'Hjælp til at indføre AI', priceSpecification: { '@type': 'UnitPriceSpecification', price: '995', priceCurrency: 'DKK', unitText: 'time', valueAddedTaxIncluded: false } },
+    ],
+  },
 };
 ---
 <Base title="Rieck | AI-rådgivning i Kalundborg" description="Hvor bliver dine timer af? Lokal AI-analyse til ejerledede virksomheder i Kalundborg. Fast pris 4.995 kr. Første snak er gratis.">
