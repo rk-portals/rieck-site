@@ -29,7 +29,7 @@ ${brancher.map((b) => `- [AI til ${b.navn.toLowerCase().replace('vvs', 'VVS')}](
 ## Kontakt
 
 - [Book en gratis snak](${s}/book/): 30 minutter, gratis og uforpligtende
-- Telefon: +45 21 96 00 96
+- Telefon: +45 21 96 00 96 (hverdage 8-16)
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
