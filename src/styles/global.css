@@ -278,3 +278,15 @@ header nav .btn:hover{color:var(--b)!important}
 .bscene{margin:22px 0 0;max-width:560px;padding-left:16px;border-left:4px solid var(--f);font-size:18px;line-height:1.5;font-weight:500;color:var(--b,#141A1C)}
 .scene-p{font-size:19px;line-height:1.55;font-weight:500;padding-left:16px;border-left:4px solid currentColor}
 .price .p small.pb{color:var(--f);font-weight:600;line-height:1.35;margin-top:10px}
+/* Visitkort med portræt (book) */
+.book .in>div:first-child h1{margin-top:0}
+.me{margin:36px 0 0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--f);color:var(--k);border-radius:var(--r);overflow:hidden}
+.me-pic{position:relative;min-height:clamp(240px,24vw,300px);background:var(--f2)}
+.me-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me-pic .ph{position:absolute;inset:auto 16px 16px;color:var(--sk);font-size:14px}
+.me figcaption{padding:24px 24px 22px;display:flex;flex-direction:column}
+.me-says{font:700 clamp(22px,2vw,27px)/1.15 var(--disp);color:var(--k)}
+.me-who{margin-top:8px;font-size:15px;color:var(--sk)}
+.me-tel{margin-top:auto;padding-top:20px}
+.me-tel span{display:block;font-size:15px;color:var(--sk)}
+.me-tel a{font:800 clamp(26px,2.4vw,32px)/1.1 var(--disp);color:var(--tl);white-space:nowrap}
