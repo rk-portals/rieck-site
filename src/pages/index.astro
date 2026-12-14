@@ -5,9 +5,11 @@ import Calculator from '../components/Calculator.astro';
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': 'https://rieck.ai/#business',
   name: 'Rieck',
   description: 'AI-analyse og AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.',
   url: 'https://rieck.ai/',
+  availableLanguage: ['da', 'en'],
   telephone: '+4521960096',
   areaServed: ['Kalundborg', 'Høng', 'Gørlev', 'Svebølle', 'Jyderup', 'Holbæk', 'Slagelse'],
   address: { '@type': 'PostalAddress', addressLocality: 'Kalundborg', postalCode: '4400', addressRegion: 'Region Sjælland', addressCountry: 'DK' },
@@ -31,7 +33,7 @@ const ld = {
   },
 };
 ---
-<Base title="Rieck | AI-rådgivning i Kalundborg" description="Hvor bliver dine timer af? Lokal AI-analyse til ejerledede virksomheder i Kalundborg. Fast pris 4.995 kr. Første snak er gratis.">
+<Base alt="/en/" title="Rieck | AI-rådgivning i Kalundborg" description="Hvor bliver dine timer af? Lokal AI-analyse til ejerledede virksomheder i Kalundborg. Fast pris 4.995 kr. Første snak er gratis.">
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
 <section class="hero">
  <div class="in">

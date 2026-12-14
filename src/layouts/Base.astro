@@ -4,20 +4,31 @@ import '@fontsource-variable/inter/wght.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { brancher } from '../data/brancher';
+import { brancherEn } from '../data/brancher-en';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  lang?: 'da' | 'en';
+  alt?: string; // sti til samme side på det andet sprog (giver hreflang og sprogskifter)
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, lang = 'da', alt } = Astro.props;
+const en = lang === 'en';
+const daPath = en ? alt : Astro.url.pathname;
+const enPath = en ? Astro.url.pathname : alt;
+const switchTo = alt ?? (en ? '/' : '/en/');
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.png', Astro.site);
-const isHome = Astro.url.pathname === '/';
-const h = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+const home = en ? '/en/' : '/';
+const isHome = Astro.url.pathname === home;
+const h = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+const t = en
+  ? { skip: 'Skip to content', toHome: 'Rieck, home', menu: 'Main menu', sit: 'Sound familiar?', regn: 'Do the maths', pris: 'Price', book: 'Book a call', bookUrl: '/en/book/', tagline: 'AI advice for owner-run businesses in and around Kalundborg.', ind: 'Industries', area: 'Area', site: 'This site', privacy: 'Privacy and cookies', privacyUrl: '/en/privacy/', top: 'Back to top', sw: 'Dansk', swLabel: 'Læs siden på dansk' }
+  : { skip: 'Spring til indhold', toHome: 'Rieck, til forsiden', menu: 'Hovedmenu', sit: 'Kender du det?', regn: 'Regn på det', pris: 'Pris', book: 'Book en snak', bookUrl: '/book/', tagline: 'AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.', ind: 'Brancher', area: 'Område', site: 'Siden', privacy: 'Privatliv og cookies', privacyUrl: '/privatliv/', top: 'Til toppen', sw: 'English', swLabel: 'Read this page in English' };
 ---
 <!doctype html>
-<html lang="da">
+<html lang={lang}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,8 +36,14 @@ const h = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
+{!noindex && daPath && enPath && <>
+<link rel="alternate" hreflang="da" href={new URL(daPath, Astro.site)}>
+<link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)}>
+<link rel="alternate" hreflang="x-default" href={new URL(daPath, Astro.site)}>
+</>}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="da_DK">
+<meta property="og:locale" content={en ? 'en_GB' : 'da_DK'}>
+{daPath && enPath && <meta property="og:locale:alternate" content={en ? 'da_DK' : 'en_GB'}>}
 <meta property="og:site_name" content="Rieck">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -44,16 +61,17 @@ const h = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#indhold">Spring til indhold</a>
+<a class="skip" href="#indhold">{t.skip}</a>
 <header class="top">
  <div class="in">
-  <a class="mark" href="/" aria-label="Rieck, til forsiden"><Logo height={30} tone="dark" label="Rieck" /></a>
-  <nav aria-label="Hovedmenu">
-   <a href={h('situationer')}>Kender du det?</a>
-   <a href={h('regn')}>Regn på det</a>
-   <a href={h('pris')}>Pris</a>
-   <a href="tel:+4521960096">21 96 00 96</a>
-   <a class="btn btn-tl" href="/book/">Book en snak</a>
+  <a class="mark" href={home} aria-label={t.toHome}><Logo height={30} tone="dark" label="Rieck" /></a>
+  <nav aria-label={t.menu}>
+   <a href={h('situationer')}>{t.sit}</a>
+   <a href={h('regn')}>{t.regn}</a>
+   <a href={h('pris')}>{t.pris}</a>
+   <a href="tel:+4521960096">{en ? '+45 ' : ''}21 96 00 96</a>
+   <a class="lang" href={switchTo} hreflang={en ? 'da' : 'en'} lang={en ? 'da' : 'en'} aria-label={t.swLabel}><span class="l-long">{t.sw}</span><span class="l-short" aria-hidden="true">{en ? 'DA' : 'EN'}</span></a>
+   <a class="btn btn-tl" href={t.bookUrl}>{t.book}</a>
   </nav>
  </div>
 </header>
@@ -65,12 +83,14 @@ const h = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 <footer class="dark">
  <div class="in">
   <div class="grid">
-   <div><span class="big"><Logo height={40} tone="dark" /></span><span>AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.</span><a href="tel:+4521960096">21 96 00 96</a></div>
-   <div><b>Brancher</b>{brancher.slice(0, 6).map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}<a href="/ai-til/">Alle brancher</a></div>
-   <div><b>Område</b><span>Kalundborg</span><span>Høng og Gørlev</span><span>Svebølle og Jyderup</span><span>Holbæk og Slagelse</span></div>
-   <div><b>Siden</b><a href={h('pris')}>Pris</a><a href="/book/">Book en snak</a><a href="/privatliv/">Privatliv og cookies</a></div>
+   <div><span class="big"><Logo height={40} tone="dark" /></span><span>{t.tagline}</span><a href="tel:+4521960096">{en ? '+45 ' : ''}21 96 00 96</a></div>
+   {en
+    ? <div><b>{t.ind}</b>{brancherEn.slice(0, 6).map((b) => <a href={`/en/ai-for/${b.slug}/`}>{b.navn}</a>)}<a href="/en/ai-for/">All industries</a></div>
+    : <div><b>{t.ind}</b>{brancher.slice(0, 6).map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}<a href="/ai-til/">Alle brancher</a></div>}
+   <div><b>{t.area}</b><span>Kalundborg</span><span>Høng og Gørlev</span><span>Svebølle og Jyderup</span><span>Holbæk og Slagelse</span></div>
+   <div><b>{t.site}</b><a href={h('pris')}>{t.pris}</a><a href={t.bookUrl}>{t.book}</a><a href={t.privacyUrl}>{t.privacy}</a><a href={switchTo} hreflang={en ? 'da' : 'en'}>{en ? 'Dansk version' : 'English version'}</a></div>
   </div>
-  <div class="legal"><span>Rieck · RK Portals I/S · CVR 28823282</span><a href="#indhold">Til toppen</a></div>
+  <div class="legal"><span>Rieck · RK Portals I/S · CVR 28823282</span><a href="#indhold">{t.top}</a></div>
  </div>
 </footer>
 

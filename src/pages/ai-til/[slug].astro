@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Calculator from '../../components/Calculator.astro';
 import BrancheVaelger from '../../components/BrancheVaelger.astro';
 import { brancher, type Branche } from '../../data/brancher';
+import { enByDa } from '../../data/brancher-en';
 
 export function getStaticPaths() {
   return brancher.map((b) => ({ params: { slug: b.slug }, props: { b } }));
@@ -26,7 +27,7 @@ const ld = {
 };
 const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base title={b.metaTitle} description={b.metaDesc}>
+<Base alt={enByDa[b.slug] ? `/en/ai-for/${enByDa[b.slug].slug}/` : undefined} title={b.metaTitle} description={b.metaDesc}>
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
 
 <section class="bhero">

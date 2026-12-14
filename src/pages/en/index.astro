@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import Calculator from '../../components/Calculator.astro';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://rieck.ai/#business',
+  name: 'Rieck',
+  description: 'AI analysis and AI advice for owner-run businesses in and around Kalundborg, Denmark. Available in English and Danish.',
+  url: 'https://rieck.ai/en/',
+  inLanguage: 'en',
+  availableLanguage: ['en', 'da'],
+  telephone: '+4521960096',
+  areaServed: ['Kalundborg', 'Høng', 'Gørlev', 'Svebølle', 'Jyderup', 'Holbæk', 'Slagelse'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Kalundborg', postalCode: '4400', addressRegion: 'Region Zealand', addressCountry: 'DK' },
+  legalName: 'RK Portals I/S',
+  vatID: 'DK28823282',
+  logo: 'https://rieck.ai/apple-touch-icon.png',
+  image: 'https://rieck.ai/og.png',
+  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard', jobTitle: 'AI adviser', memberOf: { '@type': 'Organization', name: 'Rotary Kalundborg' } },
+  knowsAbout: ['AI consulting', 'AI analysis', 'Automation', 'AI for small and medium-sized businesses'],
+  priceRange: 'DKK 995-4,995',
+  currenciesAccepted: 'DKK',
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '16:00' }],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: [
+      { '@type': 'Offer', name: 'Free 30-minute call', price: '0', priceCurrency: 'DKK', url: 'https://rieck.ai/en/book/' },
+      { '@type': 'Offer', name: 'AI analysis of your business', description: 'Interviews with 4-6 employees and a report with the numbers within 2-3 weeks.', priceSpecification: { '@type': 'PriceSpecification', price: '4995', priceCurrency: 'DKK', valueAddedTaxIncluded: false }, url: 'https://rieck.ai/en/#pris' },
+      { '@type': 'Offer', name: 'Help putting AI to work', priceSpecification: { '@type': 'UnitPriceSpecification', price: '995', priceCurrency: 'DKK', unitText: 'hour', valueAddedTaxIncluded: false } },
+    ],
+  },
+};
+---<Base lang="en" alt="/" title="Rieck | AI advice in Kalundborg, in English" description="Where do your hours go? A local AI analysis for owner-run businesses in Kalundborg, done in English. Fixed price DKK 4,995. The first call is free.">
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+<section class="hero">
+ <div class="in">
+  <div>
+   <p class="hi rv">Hi, I'm Mikael from Kalundborg</p>
+   <h1 class="rv">Where do your hours go?</h1>
+   <p class="lead rv">It's 9.30 pm and you're still working on Tuesday's quote. I find the hours that disappear into paperwork and turn them into kroner. Before you spend a single krone on AI.</p>
+   <div class="ctas rv"><a class="btn btn-t" href="/en/book/">Book 30 minutes for free</a><a href="#regn">Work out what it costs you</a></div>
+   <div class="trust rv">
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fixed price DKK 4,995</span>
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All in English, or Danish</span>
+    <span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Member of Rotary Kalundborg</span>
+   </div>
+  </div>
+  <div class="rv" style="position:relative">
+   <div class="pic" data-picture-slot>
+    <p class="ph">Photo of Mikael in Kalundborg</p>
+    <svg class="sky" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+     <g fill="#234A56">
+      <rect x="0" y="210" width="400" height="40"/>
+      <path d="M120 210V130h18V88l9-26 9 26v42h14V110l11-34 11 34v20h14V88l9-26 9 26v42h18v80z"/>
+      <path d="M150 140h100v70H150z"/>
+      <path d="M186 140V96l14-46 14 46v44z"/>
+      <path d="M40 210v-24h50v24zM300 210v-30h60v30z"/>
+     </g>
+     <path d="M0 226h400" stroke="#2E5B68" stroke-width="3"/>
+    </svg>
+   </div>
+   <div class="rcard" id="rc" aria-live="polite">
+    <div class="swap">
+     <p class="tag"><span>Made-up example</span><b id="rc-b">Carpenter</b></p>
+     <h3 id="rc-h">Tuesday, 3.40 pm: the quote is sent from the van</h3>
+     <p id="rc-p">Five photos and a voice memo became a draft with your own prices.</p>
+     <p class="num"><strong id="rc-n">3 h</strong><span id="rc-u">saved a week</span></p>
+    </div>
+    <div class="dots" id="rc-d"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<nav class="tick" aria-label="Industries I help">
+ <div class="row">{[0, 1].map((k) => [['Carpenters', 'carpenters'], ['Bricklayers', 'bricklayers'], ['Electricians', 'electricians-and-plumbers'], ['Manufacturing', 'manufacturing'], ['Shops and webshops', 'shops-and-webshops'], ['Accountants', 'accountants-and-consultants'], ['Restaurants and cafés', 'restaurants-and-cafes'], ['Hauliers', 'haulage-and-transport'], ['Car repair shops', 'car-repair-shops']].map(([n, s]) => k === 0 ? <span><a href={`/en/ai-for/${s}/`}>{n}</a></span> : <span aria-hidden="true"><a tabindex="-1" href={`/en/ai-for/${s}/`}>{n}</a></span>))}</div>
+</nav>
+
+<section class="sit dark" id="situationer">
+ <div class="in">
+  <div class="head"><h2 class="rv">Sound familiar?</h2><p class="rv">Things I hear again and again from business owners. If just one of them fits you, there are hours to win back.</p></div>
+  <div class="cards">
+   <article class="c rv"><h3>The quote is still in the van</h3><div class="bn"><b>Before</b><span>Tuesday, 3.40 pm at the customer's. I'll write it up tonight, you think. Then it's Friday, and the customer has called someone else.</span><b class="nu">After</b><span>Five photos and a two-minute voice memo from the van. The quote is ready before you get home.</span></div><p class="ft"><span>Typically 2-4 h a week</span></p></article>
+   <article class="c rv"><h3>Friday disappears into timesheets</h3><div class="bn"><b>Before</b><span>Friday, 3 pm. Everyone else has gone home. You're sorting out six people's hours, two of them written on the back of a receipt.</span><b class="nu">After</b><span>By 2 pm on Friday they're done. You go home.</span></div><p class="ft"><span>Typically 1-3 h a week</span></p></article>
+   <article class="c rv"><h3>The same question, again</h3><div class="bn"><b>Before</b><span>Monday, 10 am, third time today: when are you coming? You write the answer from scratch every time.</span><b class="nu">After</b><span>A draft reply is waiting. You approve it with one tap.</span></div><p class="ft"><span>Typically 2-3 h a week</span></p></article>
+   <article class="c rv"><h3>The spreadsheet only one person understands</h3><div class="bn"><b>Before</b><span>Monday, 7 am. The person who pulls the numbers together from three systems is off sick. No weekly report.</span><b class="nu">After</b><span>The report put itself together overnight and is ready at 7.</span></div><p class="ft"><span>Typically 3-6 h a month</span></p></article>
+   <article class="c rv"><h3>Meeting notes at night</h3><div class="bn"><b>Before</b><span>9.30 pm at the kitchen table, typing up notes from today's client meeting.</span><b class="nu">After</b><span>Minutes and a task list are ready before you're back at the car.</span></div><p class="ft"><span>Typically 1-2 h a week</span></p></article>
+   <article class="c rv"><h3>You know AI can do something. But what?</h3><div class="bn"><b>Before</b><span>Everyone talks about ChatGPT. Nobody has shown you what it means for your business.</span><b class="nu">After</b><span>One page with what pays off, and what doesn't.</span></div><p class="ft"><span>It costs nothing to ask</span></p></article>
+   <div class="c wide rv"><div><h3>Made-up examples, not client cases</h3><p>They show where the hours usually hide. The analysis finds yours.</p></div><a class="btn btn-f" href="/en/book/">Find your hours</a></div>
+  </div>
+ </div>
+</section>
+
+<Calculator lang="en" />
+
+<section class="steps dark" id="forloeb">
+ <div class="in">
+  <h2 class="rv">How it works</h2>
+  <ol>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 7.5 1.3z" fill="#B5452B"/></svg><h3>We talk</h3><p>You tell me where things get stuck. Together we work out whether an analysis makes sense. Free, no strings attached.</p><p class="when">30 minutes</p></li>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 19 11z" fill="#B5452B"/></svg><h3>I talk to your people</h3><p>4-6 employees, one at a time, without the boss in the room. In English or Danish, whatever they prefer. They don't need to prepare anything.</p><p class="when">1-2 days on site</p></li>
+   <li class="rv"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#1B3A44" stroke-width="5"/><path d="M32 32V10a22 22 0 0 1 11 41z" fill="#B5452B"/></svg><h3>You get the numbers</h3><p>Every option with hours, kroner and a first step. We go through it together, and you decide.</p><p class="when">Report within 2-3 weeks</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="about" id="mikael">
+ <div class="in grid">
+  <div class="rv">
+   <div class="pic" data-picture-slot><p class="ph">Photo of Mikael by the harbour or on the farm</p>
+    <svg class="sky" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="#234A56"><path d="M0 200h400v50H0z"/><path d="M60 200l20-30h90l20 30zM250 200v-40h12v-30l6-8 6 8v30h40v40z"/></g><path d="M0 214c40-6 80 6 120 0s80-6 120 0 80 6 160 0" stroke="#2E5B68" stroke-width="3" fill="none"/></svg>
+   </div>
+   <p class="cap">That's me. I live on a farm just outside Kalundborg.</p>
+  </div>
+  <div class="txt">
+   <h2 class="rv">Local, with both feet on the ground</h2>
+   <p class="rv scene-p">In autumn 2026 I went through the list of online tools we paid for every month in my own business. Four of them: phone system, meeting recorder, task management and a support desk. Around DKK 6,000 a month for a small business, and they didn't talk to each other. So we built our own with AI. It does everything those four did, plus the jobs they never could, and it fits the way we work. The subscriptions are cancelled. That's the kind of thing I look for in your business.</p>
+   <p class="rv">My name is Mikael Rieck, and I've worked in online marketing since 2003. Before that I was in auditing and at a private equity fund. So my first question is always: what does it cost, and what does it save? I'm not a developer, and I only recommend what I've seen work myself. I'm happy to come out to you for a coffee, not just meet on a screen.</p>
+   <div class="facts rv"><div><b>2003</b><span>In online marketing since</span></div><div><b>Owner</b><span>Of several businesses</span></div><div><b>Rotary</b><span>Member in Kalundborg</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="price dark" id="pris">
+ <div class="in grid">
+  <div><h2 class="rv">One fixed price</h2><p class="rv lead2">You pay for the analysis. Not so I can make money off you, but because a free report ends up in a drawer.</p></div>
+  <div class="rv">
+   <div class="main">
+    <div><h3>AI analysis of your business</h3><ul><li>One morning I talk to 4-6 of your people, one at a time. You're not in the room.</li><li>Three weeks later we sit at your table with one page: what pays off, what it costs, and what you do on Monday.</li><li>You decide whether you want help afterwards.</li></ul></div>
+    <p class="p">DKK 4,995<small>excl. VAT</small><small class="pb">Paid back by 15 minutes<br>a week across the business</small></p>
+    <a class="btn btn-t" href="/en/book/">Book the call first</a>
+   </div>
+   <div class="side"><div><b>Free</b>The first call</div><div><b>DKK 995/h</b>Help putting it into practice</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+ <div class="in grid">
+  <div><h2 class="rv">What people ask</h2><p class="rv" style="margin-top:16px">If your question isn't here, call me on <a href="tel:+4521960096">+45 21 96 00 96</a>.</p></div>
+  <div class="rv">
+   <details open><summary>Can we do it all in English?</summary><p>Yes. The call, the interviews, the report and any help afterwards can all be in English. If some of your staff would rather speak Danish, I talk to them in Danish.</p></details>
+   <details><summary>My people aren't computer people. Will that work?</summary><p>Yes. The interviews are about their working day, not about AI. They tell me what they do and what gets in the way. The rest is my job.</p></details>
+   <details><summary>What if there's nothing to gain?</summary><p>Then the report says so. Sometimes the answer is a better way of working, not a new tool. You pay for an honest calculation.</p></details>
+   <details><summary>Am I tied to you afterwards?</summary><p>No. The report is written so you can get started yourselves. If you want help, it costs DKK 995 an hour.</p></details>
+   <details><summary>What about our data and customers?</summary><p>The interviews are about how you work, not about your customers. We agree beforehand on anything that's off limits.</p></details>
+   <details><summary>How long does it take?</summary><p>2-3 weeks from start to report. The interviews take one or two days at your place.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="book">
+ <div class="in">
+  <div class="box rv">
+   <div><h2>Let's find your hours</h2><p>30 minutes, free and with no strings attached. On the phone, on video or over a coffee at your place.</p></div>
+   <div class="act"><a class="btn btn-f" href="/en/book/">Book a call</a><a class="btn btn-ob" href="tel:+4521960096">Call +45 21 96 00 96</a></div>
+  </div>
+ </div>
+</section>
+</Base>
+
+<script>
+const ex=[
+ ['Carpenter','Tuesday, 3.40 pm: the quote is sent from the van','Five photos and a voice memo became a draft with your own prices.','3 h','saved a week'],
+ ['Restaurant','Sunday, 10 pm: the rota is done','The draft was built from the bookings and the staff\'s requests.','2.5 h','saved a week'],
+ ['Manufacturing','Monday, 7 am: the report is ready','Numbers from three systems pulled themselves together overnight.','6 h','saved a month'],
+ ['Accountant','4.45 pm: the minutes are sent','The client meeting became minutes and a task list while you drove.','2 h','saved a week']
+];
+const $=(id:string)=>document.getElementById(id)!;
+const rc=$('rc'),dots=$('rc-d');let i=0,timer:number|undefined;
+ex.forEach((x,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show example: '+x[0]);b.addEventListener('click',()=>{show(n);restart()});dots.appendChild(b)});
+const paint=()=>{const x=ex[i];$('rc-b').textContent=x[0];$('rc-h').textContent=x[1];$('rc-p').textContent=x[2];$('rc-n').textContent=x[3];$('rc-u').textContent=x[4];[...dots.children].forEach((d,n)=>d.setAttribute('aria-current',String(n===i)))};
+const show=(n:number)=>{rc.classList.add('out');setTimeout(()=>{i=n;paint();rc.classList.remove('out')},300)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const restart=()=>{clearInterval(timer);if(!reduce)timer=window.setInterval(()=>show((i+1)%ex.length),4500)};
+paint();restart();
+</script>

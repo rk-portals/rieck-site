@@ -1,20 +1,29 @@
 ---
 // "Find din branche": kort med billede + smerte-linje, og et søgefelt der skalerer til mange brancher.
 import { brancher, type Branche } from '../data/brancher';
+import { brancherEn } from '../data/brancher-en';
 
 interface Props {
   current?: Branche;   // brancheside: vis de mest beslægtede, ikke den aktuelle
   all?: boolean;       // oversigtsside: vis alle kort
   heading?: string;
   intro?: string;
+  lang?: 'da' | 'en';
 }
-const { current, all = false } = Astro.props;
-const heading = Astro.props.heading ?? (current ? 'Passer det ikke helt på dig?' : 'Find din branche');
-const intro = Astro.props.intro ?? 'Find den branche, der ligner din hverdag mest. Så ser du, hvor timerne typisk forsvinder hos jer.';
+const { current, all = false, lang = 'da' } = Astro.props;
+const en = lang === 'en';
+const liste: Branche[] = en ? brancherEn : brancher;
+const base = en ? '/en/ai-for/' : '/ai-til/';
+const img = (b: Branche) => `/img/brancher/${en ? (b as any).daSlug : b.slug}.webp`;
+const t = en
+  ? { h: current ? "Not quite your line of work?" : 'Find your industry', i: 'Pick the industry closest to your working day. You will see where the hours usually disappear.', label: 'Search for your industry', ph: 'E.g. electrician, bakery, cleaning', none: 'Not on the list yet? The analysis works in any industry.', noneLink: 'Book a call', noneEnd: ' and we will find your hours.', go: 'See where the hours hide', allLink: 'See all industries', book: '/en/book/' }
+  : { h: current ? 'Passer det ikke helt på dig?' : 'Find din branche', i: 'Find den branche, der ligner din hverdag mest. Så ser du, hvor timerne typisk forsvinder hos jer.', label: 'Søg efter din branche', ph: 'Fx elektriker, bager, smed', none: 'Ikke på listen endnu? Analysen virker i alle brancher.', noneLink: 'Book en snak', noneEnd: ', så finder vi dine timer.', go: 'Se hvor timerne gemmer sig', allLink: 'Se alle brancher', book: '/book/' };
+const heading = Astro.props.heading ?? t.h;
+const intro = Astro.props.intro ?? t.i;
 
-const andre = brancher.filter((b) => b.slug !== current?.slug);
+const andre = liste.filter((b) => b.slug !== current?.slug);
 const kort = all
-  ? brancher
+  ? liste
   : [...andre.filter((b) => b.gruppe === current?.gruppe), ...andre.filter((b) => b.gruppe !== current?.gruppe)].slice(0, 3);
 const norm = (t: string) => t.toLowerCase();
 ---
@@ -26,13 +35,13 @@ const norm = (t: string) => t.toLowerCase();
     <p class="rv">{intro}</p>
    </div>
    <form class="find-search rv" role="search" onsubmit="return false">
-    <label for="find-q">Søg efter din branche</label>
-    <input id="find-q" type="search" placeholder="Fx elektriker, bager, smed" autocomplete="off" data-find>
+    <label for="find-q">{t.label}</label>
+    <input id="find-q" type="search" placeholder={t.ph} autocomplete="off" data-find>
     <ul class="find-res" data-find-res hidden>
-     {brancher.map((b) => (
-      <li data-terms={norm(`${b.navn} ${b.soeg ?? ''}`)}><a href={`/ai-til/${b.slug}/`}>{b.navn}<span>{b.hook}</span></a></li>
+     {liste.map((b) => (
+      <li data-terms={norm(`${b.navn} ${b.soeg ?? ''}`)}><a href={`${base}${b.slug}/`}>{b.navn}<span>{b.hook}</span></a></li>
      ))}
-     <li class="find-none" data-find-none hidden>Ikke på listen endnu? Analysen virker i alle brancher. <a href="/book/">Book en snak</a>, så finder vi dine timer.</li>
+     <li class="find-none" data-find-none hidden>{t.none} <a href={t.book}>{t.noneLink}</a>{t.noneEnd}</li>
     </ul>
    </form>
   </div>
@@ -40,18 +49,18 @@ const norm = (t: string) => t.toLowerCase();
   <ul class={`find-cards ${all ? 'all' : ''}`}>
    {kort.map((b) => (
     <li class="rv">
-     <a class="fc" href={`/ai-til/${b.slug}/`}>
-      <img src={`/img/brancher/${b.slug}.webp`} alt="" width="600" height="800" loading="lazy">
+     <a class="fc" href={`${base}${b.slug}/`}>
+      <img src={img(b)} alt="" width="600" height="800" loading="lazy">
       <span class="fc-body">
        <span class="fc-who">{b.navn}</span>
        <span class="fc-hook">{b.hook}</span>
-       <span class="fc-go">Se hvor timerne gemmer sig</span>
+       <span class="fc-go">{t.go}</span>
       </span>
      </a>
     </li>
    ))}
   </ul>
-  {!all && <p class="find-all rv"><a href="/ai-til/">Se alle brancher</a></p>}
+  {!all && <p class="find-all rv"><a href={base}>{t.allLink}</a></p>}
  </div>
 </section>
 <script>

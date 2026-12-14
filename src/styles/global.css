@@ -167,7 +167,7 @@ footer .big{font:800 26px var(--disp)}
  .hero .in{padding-block:36px 56px;gap:40px}
 }
 @media(max-width:600px){
- header nav a:not(.btn){display:none}
+ header nav a:not(.btn):not(.lang){display:none}
  .sit,.calc,.steps,.about,.price,.faq{padding-block:72px}
  .res{padding:28px}.price .main{grid-template-columns:1fr}.price .p{text-align:left}.price .side{grid-template-columns:1fr}
  .facts{grid-template-columns:1fr}
@@ -290,3 +290,8 @@ header nav .btn:hover{color:var(--b)!important}
 .me-tel{margin-top:auto;padding-top:20px}
 .me-tel span{display:block;font-size:15px;color:var(--sk)}
 .me-tel a{font:800 clamp(26px,2.4vw,32px)/1.1 var(--disp);color:var(--tl);white-space:nowrap}
+
+/* sprogskifter */
+header nav a.lang{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+header nav a.lang .l-short{display:none}
+@media(max-width:600px){header nav{gap:16px}header nav a.lang .l-long{display:none}header nav a.lang .l-short{display:inline}}

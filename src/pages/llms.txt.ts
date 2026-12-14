@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { brancher } from '../data/brancher';
+import { brancherEn } from '../data/brancher-en';
 
 // /llms.txt: kort, maskinlæsbar oversigt til ChatGPT, Claude, Perplexity m.fl.
 export const GET: APIRoute = () => {
@@ -30,6 +31,14 @@ ${brancher.map((b) => `- [AI til ${b.navn.toLowerCase().replace('vvs', 'VVS')}](
 
 - [Book en gratis snak](${s}/book/): 30 minutter, gratis og uforpligtende
 - Telefon: +45 21 96 00 96 (hverdage 8-16)
+
+## English
+
+Rieck works in English too: the call, the interviews, the report and the follow-up. For international owners and managers in and around Kalundborg. Staff can be interviewed in English or Danish.
+
+- [Rieck in English](${s}/en/): AI analysis for owner-run businesses in Kalundborg, fixed price DKK 4,995 excl. VAT
+- [Book a free call](${s}/en/book/): 30 minutes, free, in English
+${brancherEn.map((b) => `- [AI for ${b.navn.toLowerCase()}](${s}/en/ai-for/${b.slug}/): ${b.metaDesc}`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

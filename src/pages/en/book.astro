@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brancherEn } from '../../data/brancher-en';
+import fs from 'node:fs';
+const foto = fs.existsSync('public/img/mikael/portraet.webp');
+const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base lang="en" alt="/book/" title="Book a free call | Rieck" description="Book 30 free minutes with Mikael from Kalundborg, in English. We find out whether an AI analysis makes sense for your business.">
+<section class="book">
+ <div class="in">
+  <div>
+   <h1 class="rv">Book a free call</h1>
+   <p class="lead rv">Tell me a little about yourself and your business. I will call you back within one working day, and we find a time that suits you.</p>
+   <ul class="why rv">
+    <li set:html={check + '30 minutes, free and with no strings attached'} />
+    <li set:html={check + 'On the phone, on video or over a coffee at your place'} />
+    <li set:html={check + 'All in English, and an honest answer, even if it is no'} />
+   </ul>
+   <figure class="me rv">
+    <div class="me-pic">
+     {foto
+      ? <img src="/img/mikael/portraet.webp" alt="Mikael Rieck" width="480" height="600" loading="lazy">
+      : <p class="ph">Portrait of Mikael</p>}
+    </div>
+    <figcaption>
+     <p class="me-says">I'm the one who will call you.</p>
+     <p class="me-who">Mikael Rieck, Kalundborg</p>
+     <p class="me-tel"><span>Rather call yourself? (+45)</span><a href="tel:+4521960096">21 96 00 96</a></p>
+    </figcaption>
+   </figure>
+  </div>
+
+  <form class="form rv" name="book" method="POST" action="/en/thanks/" data-netlify="true" netlify-honeypot="firma-web">
+   <input type="hidden" name="form-name" value="book">
+   <p class="hp"><label>Leave this field empty <input name="firma-web" tabindex="-1" autocomplete="off"></label></p>
+   <div><label for="navn">Your name</label><input id="navn" name="navn" autocomplete="name" required></div>
+   <div><label for="firma">Company</label><input id="firma" name="virksomhed" autocomplete="organization" required></div>
+   <div><label for="tlf">Phone</label><input id="tlf" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></div>
+   <div><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
+   <div><label for="branche">Industry</label>
+    <select id="branche" name="branche">
+     <option value="">Choose</option>
+     {brancherEn.map((b) => <option value={b.daSlug}>{b.navn}</option>)}
+     <option value="andet">Something else</option>
+    </select>
+   </div>
+   <div><label for="ansatte">Number of employees</label>
+    <select id="ansatte" name="ansatte">
+     <option value="">Choose</option><option value="Under 5">Under 5</option><option>5-19</option><option>20-49</option><option>50-100</option><option value="Over 100">Over 100</option>
+    </select>
+   </div>
+   <fieldset class="full"><legend>How would you like to talk?</legend>
+    <div class="chips">
+     <label><input type="radio" name="hvordan" value="telefon" checked> On the phone</label>
+     <label><input type="radio" name="hvordan" value="hos-dig"> At your place, over a coffee</label>
+     <label><input type="radio" name="hvordan" value="video"> On video</label>
+    </div>
+   </fieldset>
+   <div class="full"><label for="besked">Where does it get stuck the most? (optional)</label><textarea id="besked" name="besked" placeholder="E.g. quotes take too long, or we type the same thing into two systems"></textarea></div>
+   <input type="hidden" name="kilde" id="kilde">
+   <input type="hidden" name="sprog" value="en">
+   <button class="btn btn-tl full" type="submit">Send, and I will call you back</button>
+   <p class="note full">I only use your details to contact you about the call. Read more about <a href="/en/privacy/">privacy</a>.</p>
+  </form>
+ </div>
+</section>
+</Base>
+<script>
+  const q = new URLSearchParams(location.search);
+  const sel = document.getElementById('branche') as HTMLSelectElement | null;
+  const b = q.get('branche');
+  if (sel && b && [...sel.options].some((o) => o.value === b)) sel.value = b;
+  const k = document.getElementById('kilde') as HTMLInputElement | null;
+  if (k) k.value = [q.get('utm_source'), q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join(' / ') || document.referrer || 'direct';
+</script>

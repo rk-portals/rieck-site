@@ -5,7 +5,7 @@ import fs from 'node:fs';
 const foto = fs.existsSync('public/img/mikael/portraet.webp');
 const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1B3A44" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
-<Base title="Book en gratis snak | Rieck" description="Book 30 minutter gratis med Mikael fra Kalundborg. Vi finder ud af, om en AI-analyse giver mening for din virksomhed.">
+<Base alt="/en/book/" title="Book en gratis snak | Rieck" description="Book 30 minutter gratis med Mikael fra Kalundborg. Vi finder ud af, om en AI-analyse giver mening for din virksomhed.">
 <section class="book">
  <div class="in">
   <div>
@@ -58,6 +58,7 @@ const check = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true
    </fieldset>
    <div class="full"><label for="besked">Hvor driller det mest? (frivilligt)</label><textarea id="besked" name="besked" placeholder="Fx: tilbud tager for lang tid, eller vi taster det samme ind to steder"></textarea></div>
    <input type="hidden" name="kilde" id="kilde">
+   <input type="hidden" name="sprog" value="da">
    <button class="btn btn-tl full" type="submit">Send, så ringer jeg dig op</button>
    <p class="note full">Jeg bruger kun dine oplysninger til at kontakte dig om snakken. Læs mere om <a href="/privatliv/">privatliv</a>.</p>
   </form>
