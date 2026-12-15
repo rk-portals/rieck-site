@@ -15,3 +15,13 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Netlify-adressen er en dublet af rieck.ai: send altid videre til det rigtige domæne.
+[[redirects]]
+  from = "https://rieck-ai.netlify.app/*"
+  to = "https://rieck.ai/:splat"
+  status = 301
+  force = true
+
+[[plugins]]
+  package = "/plugins/indexnow"

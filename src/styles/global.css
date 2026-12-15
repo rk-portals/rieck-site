@@ -43,7 +43,7 @@ header nav .btn{min-height:46px;padding:0 20px;font-size:16px;color:var(--b)!imp
 .rcard{position:absolute;left:-48px;bottom:40px;width:min(330px,80%);background:var(--k);color:var(--b);border-radius:14px;padding:22px 22px 20px;box-shadow:0 18px 40px rgba(10,24,30,.28);z-index:2}
 .rcard .tag{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--s)}
 .rcard .tag b{color:var(--t)}
-.rcard h3{font-size:20px;margin:10px 0 6px;color:var(--f)}
+.rcard .rc-t{font:700 20px/1.2 var(--disp);letter-spacing:-.02em;text-wrap:balance;margin:10px 0 6px;color:var(--f)}
 .rcard p{font-size:15px;line-height:1.45}
 .rcard .num{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:12px;border-top:2px solid var(--f)}
 .rcard .num strong{font:800 30px var(--disp);color:var(--f)}
@@ -250,7 +250,9 @@ header nav .btn:hover{color:var(--b)!important}
 /* find din branche */
 .find{padding-block:110px}
 .find-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:44px}
-.find-head p{font-size:19px;margin-top:14px;max-width:520px}
+.find-head h1{font-weight:800;font-size:clamp(36px,4.2vw,58px);line-height:1.04;color:var(--f)}
+.find-more{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:560px}.find-more p{font-size:17px;margin:0}
+.find-head > div > p{font-size:19px;margin-top:14px;max-width:520px}
 .find-search{position:relative}
 .find-search label{display:block;font-weight:600;color:var(--f);margin-bottom:8px}
 .find-search input{width:100%;font:inherit;font-size:18px;color:var(--b);background:var(--k);border:2px solid var(--f);border-radius:999px;padding:0 22px;min-height:58px}
