@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Calculator from '../../components/Calculator.astro';
+import { BUSINESS_ID, PERSON_ID, BUSINESS_SAME_AS, person, faqPage } from '../../data/schema';
 
-const ld = {
-  '@context': 'https://schema.org',
+const business = {
   '@type': 'ProfessionalService',
-  '@id': 'https://rieck.ai/#business',
+  '@id': BUSINESS_ID,
   name: 'Rieck',
   description: 'AI analysis and AI advice for owner-run businesses in and around Kalundborg, Denmark. Available in English and Danish.',
   url: 'https://rieck.ai/en/',
@@ -18,7 +18,8 @@ const ld = {
   vatID: 'DK28823282',
   logo: 'https://rieck.ai/apple-touch-icon.png',
   image: 'https://rieck.ai/og.png',
-  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard', jobTitle: 'AI adviser', memberOf: { '@type': 'Organization', name: 'Rotary Kalundborg' } },
+  founder: { '@id': PERSON_ID },
+  ...(BUSINESS_SAME_AS.length ? { sameAs: BUSINESS_SAME_AS } : {}),
   knowsAbout: ['AI consulting', 'AI analysis', 'Automation', 'AI for small and medium-sized businesses'],
   priceRange: 'DKK 995-4,995',
   currenciesAccepted: 'DKK',
@@ -33,6 +34,15 @@ const ld = {
     ],
   },
 };
+const faq = [
+  { q: `Can we do it all in English?`, a: `Yes. The call, the interviews, the report and any help afterwards can all be in English. If some of your staff would rather speak Danish, I talk to them in Danish.` },
+  { q: `My people aren't computer people. Will that work?`, a: `Yes. The interviews are about their working day, not about AI. They tell me what they do and what gets in the way. The rest is my job.` },
+  { q: `What if there's nothing to gain?`, a: `Then the report says so. Sometimes the answer is a better way of working, not a new tool. You pay for an honest calculation.` },
+  { q: `Am I tied to you afterwards?`, a: `No. The report is written so you can get started yourselves. If you want help, it costs DKK 995 an hour.` },
+  { q: `What about our data and customers?`, a: `The interviews are about how you work, not about your customers. We agree beforehand on anything that's off limits.` },
+  { q: `How long does it take?`, a: `2-3 weeks from start to report. The interviews take one or two days at your place.` },
+];
+const ld = { '@context': 'https://schema.org', '@graph': [business, person(true), faqPage(faq, true)] };
 ---<Base lang="en" alt="/" title="Rieck | AI advice in Kalundborg, in English" description="Where do your hours go? A local AI analysis for owner-run businesses in Kalundborg, done in English. Fixed price DKK 4,995. The first call is free.">
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
 <section class="hero">
@@ -65,7 +75,7 @@ const ld = {
    <div class="rcard" id="rc" aria-live="polite">
     <div class="swap">
      <p class="tag"><span>Made-up example</span><b id="rc-b">Carpenter</b></p>
-     <h3 id="rc-h">Tuesday, 3.40 pm: the quote is sent from the van</h3>
+     <p class="rc-t" id="rc-h">Tuesday, 3.40 pm: the quote is sent from the van</p>
      <p id="rc-p">Five photos and a voice memo became a draft with your own prices.</p>
      <p class="num"><strong id="rc-n">3 h</strong><span id="rc-u">saved a week</span></p>
     </div>
@@ -142,12 +152,7 @@ const ld = {
  <div class="in grid">
   <div><h2 class="rv">What people ask</h2><p class="rv" style="margin-top:16px">If your question isn't here, call me on <a href="tel:+4521960096">+45 21 96 00 96</a>.</p></div>
   <div class="rv">
-   <details open><summary>Can we do it all in English?</summary><p>Yes. The call, the interviews, the report and any help afterwards can all be in English. If some of your staff would rather speak Danish, I talk to them in Danish.</p></details>
-   <details><summary>My people aren't computer people. Will that work?</summary><p>Yes. The interviews are about their working day, not about AI. They tell me what they do and what gets in the way. The rest is my job.</p></details>
-   <details><summary>What if there's nothing to gain?</summary><p>Then the report says so. Sometimes the answer is a better way of working, not a new tool. You pay for an honest calculation.</p></details>
-   <details><summary>Am I tied to you afterwards?</summary><p>No. The report is written so you can get started yourselves. If you want help, it costs DKK 995 an hour.</p></details>
-   <details><summary>What about our data and customers?</summary><p>The interviews are about how you work, not about your customers. We agree beforehand on anything that's off limits.</p></details>
-   <details><summary>How long does it take?</summary><p>2-3 weeks from start to report. The interviews take one or two days at your place.</p></details>
+   {faq.map((f, n) => <details open={n === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
   </div>
  </div>
 </section>

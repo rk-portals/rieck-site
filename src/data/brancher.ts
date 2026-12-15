@@ -223,7 +223,7 @@ export const brancher: Branche[] = [
       { titel: "Fragtbrevene", foer: "Fredag kl. 16. Papirerne har ligget i førerhuset hele ugen.", bagefter: "Chaufføren tog et foto ved hver levering. Oplysningerne ligger på de rigtige ture.", tid: "Hurtigere fakturering" },
     ],
     faq: [
-      { q: 'Vi har allerede et flådestyringssystem. Er der mere at hente?', a: 'Ofte ja. De fleste systemer kan levere data, men timerne forsvinder i alt det rundt om: mails, papirer og opkald.' },
+      { q: 'Vi har allerede et flåde­styrings­system. Er der mere at hente?', a: 'Ofte ja. De fleste systemer kan levere data, men timerne forsvinder i alt det rundt om: mails, papirer og opkald.' },
       { q: 'Skal chaufførerne lære noget nyt?', a: 'Så lidt som muligt. Et foto eller en talebesked er som regel nok.' },
     ],
     metaTitle: 'AI til vognmænd og transport i Kalundborg | Rieck',

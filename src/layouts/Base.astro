@@ -34,7 +34,7 @@ const t = en
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
+{!noindex && <link rel="canonical" href={canonical}>}
 {noindex && <meta name="robots" content="noindex">}
 {!noindex && daPath && enPath && <>
 <link rel="alternate" hreflang="da" href={new URL(daPath, Astro.site)}>
@@ -70,7 +70,7 @@ const t = en
    <a href={h('regn')}>{t.regn}</a>
    <a href={h('pris')}>{t.pris}</a>
    <a href="tel:+4521960096">{en ? '+45 ' : ''}21 96 00 96</a>
-   <a class="lang" href={switchTo} hreflang={en ? 'da' : 'en'} lang={en ? 'da' : 'en'} aria-label={t.swLabel}><span class="l-long">{t.sw}</span><span class="l-short" aria-hidden="true">{en ? 'DA' : 'EN'}</span></a>
+   <a class="lang" href={switchTo} hreflang={en ? 'da' : 'en'} lang={en ? 'da' : 'en'} title={t.swLabel}><span class="l-long">{t.sw}</span><span class="l-short">{en ? 'DA' : 'EN'}</span></a>
    <a class="btn btn-tl" href={t.bookUrl}>{t.book}</a>
   </nav>
  </div>
@@ -85,8 +85,8 @@ const t = en
   <div class="grid">
    <div><span class="big"><Logo height={40} tone="dark" /></span><span>{t.tagline}</span><a href="tel:+4521960096">{en ? '+45 ' : ''}21 96 00 96</a></div>
    {en
-    ? <div><b>{t.ind}</b>{brancherEn.slice(0, 6).map((b) => <a href={`/en/ai-for/${b.slug}/`}>{b.navn}</a>)}<a href="/en/ai-for/">All industries</a></div>
-    : <div><b>{t.ind}</b>{brancher.slice(0, 6).map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}<a href="/ai-til/">Alle brancher</a></div>}
+    ? <div><b>{t.ind}</b>{brancherEn.map((b) => <a href={`/en/ai-for/${b.slug}/`}>{b.navn}</a>)}<a href="/en/ai-for/">All industries</a></div>
+    : <div><b>{t.ind}</b>{brancher.map((b) => <a href={`/ai-til/${b.slug}/`}>{b.navn}</a>)}<a href="/ai-til/">Alle brancher</a></div>}
    <div><b>{t.area}</b><span>Kalundborg</span><span>Høng og Gørlev</span><span>Svebølle og Jyderup</span><span>Holbæk og Slagelse</span></div>
    <div><b>{t.site}</b><a href={h('pris')}>{t.pris}</a><a href={t.bookUrl}>{t.book}</a><a href={t.privacyUrl}>{t.privacy}</a><a href={switchTo} hreflang={en ? 'da' : 'en'}>{en ? 'Dansk version' : 'English version'}</a></div>
   </div>

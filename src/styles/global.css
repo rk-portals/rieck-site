@@ -43,7 +43,7 @@ header nav .btn{min-height:46px;padding:0 20px;font-size:16px;color:var(--b)!imp
 .rcard{position:absolute;left:-48px;bottom:40px;width:min(330px,80%);background:var(--k);color:var(--b);border-radius:14px;padding:22px 22px 20px;box-shadow:0 18px 40px rgba(10,24,30,.28);z-index:2}
 .rcard .tag{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--s)}
 .rcard .tag b{color:var(--t)}
-.rcard h3{font-size:20px;margin:10px 0 6px;color:var(--f)}
+.rcard .rc-t{font:700 20px/1.2 var(--disp);letter-spacing:-.02em;text-wrap:balance;margin:10px 0 6px;color:var(--f)}
 .rcard p{font-size:15px;line-height:1.45}
 .rcard .num{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:12px;border-top:2px solid var(--f)}
 .rcard .num strong{font:800 30px var(--disp);color:var(--f)}
@@ -250,7 +250,9 @@ header nav .btn:hover{color:var(--b)!important}
 /* find din branche */
 .find{padding-block:110px}
 .find-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:44px}
-.find-head p{font-size:19px;margin-top:14px;max-width:520px}
+.find-head h1{font-weight:800;font-size:clamp(36px,4.2vw,58px);line-height:1.04;color:var(--f)}
+.find-more{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:560px}.find-more p{font-size:17px;margin:0}
+.find-head > div > p{font-size:19px;margin-top:14px;max-width:520px}
 .find-search{position:relative}
 .find-search label{display:block;font-weight:600;color:var(--f);margin-bottom:8px}
 .find-search input{width:100%;font:inherit;font-size:18px;color:var(--b);background:var(--k);border:2px solid var(--f);border-radius:999px;padding:0 22px;min-height:58px}
@@ -295,3 +297,33 @@ header nav .btn:hover{color:var(--b)!important}
 header nav a.lang{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 header nav a.lang .l-short{display:none}
 @media(max-width:600px){header nav{gap:16px}header nav a.lang .l-long{display:none}header nav a.lang .l-short{display:inline}}
+
+/* mobil: lange ord, tryk-flader og tættere layout (2026-12-15) */
+h1,h2,h3,summary,.fc-hook{overflow-wrap:break-word}
+summary{overflow-wrap:anywhere;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+a[href^="tel:"]{white-space:nowrap}
+.dots button{position:relative}
+.dots button::before{content:"";position:absolute;inset:-19px -2px}
+@media(max-width:600px){
+ header nav a.lang{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px}
+ summary{padding-block:10px}
+ .ctas a:not(.btn){display:inline-block;padding-block:9px}
+ header .mark{display:inline-flex;align-items:center;min-height:44px}
+ footer .grid div{gap:0}
+ footer .grid div > a{padding-block:9px}
+ footer .grid div > span{padding-block:4px}
+ .pic:has(.ph){aspect-ratio:4/3}
+ .c .bn{grid-template-columns:1fr;gap:4px}
+ .c .bn b{justify-self:start}
+ .c .bn span{margin-bottom:8px}
+ .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;row-gap:8px;padding:24px}
+ .steps li .dial{width:48px;height:48px;grid-row:span 1}
+ .steps li h3{align-self:center;font-size:21px}
+ .steps li > p{grid-column:1 / -1}
+ .facts{grid-template-columns:1fr;gap:8px}
+ .facts div{display:flex;align-items:baseline;gap:12px;padding:12px 16px}
+ .facts b{font-size:20px;flex:none}
+ .bpic img{aspect-ratio:4/5}
+ .bpic aside{position:relative;left:auto;bottom:auto;width:auto;margin:-56px 14px 0;padding:16px 18px}
+ .bpic aside b{font-size:32px}
+}

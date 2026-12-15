@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Calculator from '../components/Calculator.astro';
+import { BUSINESS_ID, PERSON_ID, BUSINESS_SAME_AS, person, faqPage } from '../data/schema';
 
-const ld = {
-  '@context': 'https://schema.org',
+const business = {
   '@type': 'ProfessionalService',
-  '@id': 'https://rieck.ai/#business',
+  '@id': BUSINESS_ID,
   name: 'Rieck',
   description: 'AI-analyse og AI-rådgivning til ejerledede virksomheder i Kalundborg og omegn.',
   url: 'https://rieck.ai/',
@@ -17,7 +17,8 @@ const ld = {
   vatID: 'DK28823282',
   logo: 'https://rieck.ai/apple-touch-icon.png',
   image: 'https://rieck.ai/og.png',
-  founder: { '@type': 'Person', name: 'Mikael Rieck Kousgaard', jobTitle: 'AI-rådgiver', memberOf: { '@type': 'Organization', name: 'Rotary Kalundborg' } },
+  founder: { '@id': PERSON_ID },
+  ...(BUSINESS_SAME_AS.length ? { sameAs: BUSINESS_SAME_AS } : {}),
   knowsAbout: ['AI-rådgivning', 'AI-analyse', 'Automatisering', 'Kunstig intelligens i små og mellemstore virksomheder'],
   priceRange: '995-4.995 kr.',
   currenciesAccepted: 'DKK',
@@ -32,6 +33,14 @@ const ld = {
     ],
   },
 };
+const faq = [
+  { q: `Mine folk er ikke til computere. Går det så?`, a: `Ja. Interviewene handler om deres arbejdsdag, ikke om AI. De fortæller, hvad de laver, og hvad der driller. Resten er mit arbejde.` },
+  { q: `Hvad hvis der ikke er noget at hente?`, a: `Så står det i rapporten. Nogle gange er svaret en bedre arbejdsgang og ikke et nyt værktøj. Du betaler for et ærligt regnestykke.` },
+  { q: `Bliver jeg bundet til dig bagefter?`, a: `Nej. Rapporten er skrevet, så I selv kan gå i gang. Vil I have hjælp, koster det 995 kr. i timen.` },
+  { q: `Hvad med vores data og kunder?`, a: `Interviewene handler om arbejdsgange, ikke om jeres kunder. Vi aftaler på forhånd, hvad der ikke skal tales om.` },
+  { q: `Hvor lang tid tager det?`, a: `2-3 uger fra start til rapport. Interviewene fylder en til to dage hos jer.` },
+];
+const ld = { '@context': 'https://schema.org', '@graph': [business, person(false), faqPage(faq, false)] };
 ---
 <Base alt="/en/" title="Rieck | AI-rådgivning i Kalundborg" description="Hvor bliver dine timer af? Lokal AI-analyse til ejerledede virksomheder i Kalundborg. Fast pris 4.995 kr. Første snak er gratis.">
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -65,7 +74,7 @@ const ld = {
    <div class="rcard" id="rc" aria-live="polite">
     <div class="swap">
      <p class="tag"><span>Tænkt eksempel</span><b id="rc-b">Tømrer</b></p>
-     <h3 id="rc-h">Tirsdag kl. 15.40: tilbuddet er sendt fra bilen</h3>
+     <p class="rc-t" id="rc-h">Tirsdag kl. 15.40: tilbuddet er sendt fra bilen</p>
      <p id="rc-p">Fem fotos og en talebesked blev til et udkast med jeres egne priser.</p>
      <p class="num"><strong id="rc-n">3 t</strong><span id="rc-u">sparet om ugen</span></p>
     </div>
@@ -76,7 +85,7 @@ const ld = {
 </section>
 
 <nav class="tick" aria-label="Brancher jeg hjælper">
- <div class="row"><span><a href="/ai-til/toemrer/">Tømrer</a></span><span><a href="/ai-til/murer/">Murer</a></span><span><a href="/ai-til/el-og-vvs/">Elektriker</a></span><span><a href="/ai-til/produktion/">Produktion</a></span><span><a href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span><a href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span><a href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span><a href="/ai-til/vognmand-og-transport/">Vognmand</a></span><span><a href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/toemrer/">Tømrer</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/murer/">Murer</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/el-og-vvs/">Elektriker</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/produktion/">Produktion</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/vognmand-og-transport/">Vognmand</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span></div>
+ <div class="row"><span><a href="/ai-til/toemrer/">Tømrer</a></span><span><a href="/ai-til/murer/">Murer</a></span><span><a href="/ai-til/el-og-vvs/">Elektriker</a></span><span><a href="/ai-til/produktion/">Produktion</a></span><span><a href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span><a href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span><a href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span><a href="/ai-til/vognmand-og-transport/">Vognmand</a></span><span><a href="/ai-til/autovaerksted/">Autoværksted</a></span><span><a href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/toemrer/">Tømrer</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/murer/">Murer</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/el-og-vvs/">Elektriker</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/produktion/">Produktion</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/butik-og-webshop/">Butik og webshop</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Revisor</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/restaurant-og-cafe/">Restaurant og café</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/vognmand-og-transport/">Vognmand</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/autovaerksted/">Autoværksted</a></span><span aria-hidden="true"><a tabindex="-1" href="/ai-til/revisor-og-raadgiver/">Rådgivning</a></span></div>
 </nav>
 
 <section class="sit dark" id="situationer">
@@ -142,11 +151,7 @@ const ld = {
  <div class="in grid">
   <div><h2 class="rv">Det spørger folk om</h2><p class="rv" style="margin-top:16px">Er dit spørgsmål her ikke, så ring på <a href="tel:+4521960096">21 96 00 96</a>.</p></div>
   <div class="rv">
-   <details open><summary>Mine folk er ikke til computere. Går det så?</summary><p>Ja. Interviewene handler om deres arbejdsdag, ikke om AI. De fortæller, hvad de laver, og hvad der driller. Resten er mit arbejde.</p></details>
-   <details><summary>Hvad hvis der ikke er noget at hente?</summary><p>Så står det i rapporten. Nogle gange er svaret en bedre arbejdsgang og ikke et nyt værktøj. Du betaler for et ærligt regnestykke.</p></details>
-   <details><summary>Bliver jeg bundet til dig bagefter?</summary><p>Nej. Rapporten er skrevet, så I selv kan gå i gang. Vil I have hjælp, koster det 995 kr. i timen.</p></details>
-   <details><summary>Hvad med vores data og kunder?</summary><p>Interviewene handler om arbejdsgange, ikke om jeres kunder. Vi aftaler på forhånd, hvad der ikke skal tales om.</p></details>
-   <details><summary>Hvor lang tid tager det?</summary><p>2-3 uger fra start til rapport. Interviewene fylder en til to dage hos jer.</p></details>
+   {faq.map((f, n) => <details open={n === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
   </div>
  </div>
 </section>
