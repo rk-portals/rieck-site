@@ -6,7 +6,7 @@ export const PERSON_ID = `${SITE}/#mikael`;
 // Profiler andre steder, der handler om Rieck eller Mikael (LinkedIn, Google Business Profile, Rotary osv.).
 // Tilføj links her, når de findes: de kobler Rieck sammen med omtale andre steder for Google og AI-modeller.
 export const BUSINESS_SAME_AS: string[] = [];
-export const PERSON_SAME_AS: string[] = [];
+export const PERSON_SAME_AS: string[] = ['https://www.linkedin.com/in/mikaelrieck/'];
 
 const sameAs = (l: string[]) => (l.length ? { sameAs: l } : {});
 
